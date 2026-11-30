@@ -375,3 +375,18 @@ body, .overall-wrapper, #header, .content-wrapper, #footer, .footer.is-white { b
   .vv-foot__nav span { display: none; }
   .vv-foot__cols { grid-template-columns: 1fr; gap: 36px; }
 }
+
+/* ---------- ČÁST 8 (30. 11.): detail produktu – Související a Podobné produkty ---------- */
+/* počítač/tablet: všechny produkty rozbalené v mřížce (3 v řadě, od 1200 px 4), bez slideru;
+   telefon: zůstává posuvný slider */
+@media (min-width: 768px) {
+  body:not(.in-index) :is(.slider-group-products, .products-alternative-block):not(.homepage-products-6) .swiper-wrapper { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 28px 20px !important; transform: none !important; width: 100% !important; box-sizing: border-box !important; }
+  body:not(.in-index) :is(.slider-group-products, .products-alternative-block):not(.homepage-products-6) .swiper-slide { width: auto !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; }
+  body:not(.in-index) :is(.slider-group-products, .products-alternative-block):not(.homepage-products-6) .swiper-slide > .product { width: 100% !important; max-width: none !important; margin: 0 !important; float: none !important; }
+  body:not(.in-index) :is(.slider-group-products, .products-alternative-block):not(.homepage-products-6) .swiper-slide-duplicate,
+  body:not(.in-index) :is(.slider-group-products, .products-alternative-block):not(.homepage-products-6) .swiper-arrow,
+  body:not(.in-index) :is(.slider-group-products, .products-alternative-block):not(.homepage-products-6) .swiper-pagination { display: none !important; }
+}
+@media (min-width: 1200px) {
+  body:not(.in-index) :is(.slider-group-products, .products-alternative-block):not(.homepage-products-6) .swiper-wrapper { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+}
