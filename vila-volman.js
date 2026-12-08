@@ -135,11 +135,19 @@
   }
 
   /* ===== USP pruh pod bannerem (úvodní stránka) ===== */
+  /* text u tištěného poukazu se mění podle data (čas v Praze):
+     do 17. 12. 2026 → doručení do Vánoc; 18. 12. 2026 – 3. 1. 2027 → odeslání po svátcích; od 4. 1. 2027 → původní text */
+  function tistenyText() {
+    var dnes = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Prague' }).format(new Date()); /* RRRR-MM-DD */
+    if (dnes < '2026-12-18') return 'Zaplacené do 17. 12. doručíme do Vánoc';
+    if (dnes < '2027-01-04') return 'Odešleme po svátcích, od 4. 1. 2027';
+    return 'Připravený k předání pod stromečkem';
+  }
   var USP = [
     { ikona: '<path d="M14.5 21.7a.5.5 0 0 0 .9 0l6.5-19a.5.5 0 0 0-.6-.6l-19 6.5a.5.5 0 0 0 0 .9l7.9 3.2a2 2 0 0 1 1.1 1.1z"/><path d="m21.9 2.1-11 11"/>',
-      nadpis: 'E-poukaz ihned e-mailem', text: 'Odesíláme hned po zaplacení' },
+      nadpis: 'E-poukaz ihned e-mailem', text: 'S okamžitou platbou odesíláme 24/7 i o svátcích' },
     { ikona: '<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13"/><path d="M19 12v9H5v-9"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
-      nadpis: 'Tištěný poukaz v dárkové obálce', text: 'Připravený k předání pod stromečkem' },
+      nadpis: 'Tištěný poukaz v dárkové obálce', text: tistenyText() },
     { ikona: '<rect x="3" y="4" width="18" height="18"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
       nadpis: 'Platnost do 31. 12. 2027', text: 'Termín návštěvy si obdarovaný vybere sám' }
   ];
