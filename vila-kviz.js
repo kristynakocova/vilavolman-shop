@@ -143,7 +143,7 @@
     '.vvq #vv-kviz-form .w-checkbox{display:flex;align-items:flex-start;gap:12px;margin:28px 0 24px;padding:0;min-height:44px}',
     '.vvq #vv-kviz-form .w-checkbox::before,.vvq #vv-kviz-form .w-checkbox::after{display:none;content:none}',
     '.vvq #vv-kviz-form .w-checkbox-input.w--redirected-checked{background-color:#1a1b1f;border-color:#1a1b1f}',
-    '.vvq #vv-kviz-form input[type=submit],.vvq #vv-kviz-form .w-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0;padding:14px 28px;font:inherit;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#fff;background:#1a1b1f;border:1px solid #1a1b1f;border-radius:0;cursor:pointer;-webkit-appearance:none;appearance:none}',
+    '.vvq #vv-kviz-form input[type=submit],.vvq #vv-kviz-form .w-button{display:flex;text-align:center;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0;padding:14px 28px;font:inherit;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#fff;background:#1a1b1f;border:1px solid #1a1b1f;border-radius:0;cursor:pointer;-webkit-appearance:none;appearance:none}',
     '.vvq #vv-kviz-form input[type=submit]:hover,.vvq #vv-kviz-form .w-button:hover{background:#fff;color:#1a1b1f}',
     '.vvq #vv-kviz-form input:focus-visible{outline:2px solid #1a1b1f;outline-offset:3px}',
     '.vvq #vv-kviz-form .w-input,.vvq #vv-kviz-form input[type=email]{border:1px solid #cccccc;border-radius:0}',
