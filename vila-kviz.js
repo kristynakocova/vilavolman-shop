@@ -43,7 +43,10 @@
     passed: 'Gratulujeme! Chcete se zapojit do slosování o jednu ze tří dvojic vstupenek na Nedělní čaj u Volmanů? Nechte nám svůj e-mail.',
     failed: 'Do slosování chybí jen kousek. Zkusíte to znovu?',
     closed: 'Slosování už proběhlo, kvíz si ale můžete zahrát kdykoli znovu.',
-    formMissing: 'Formulář se nepodařilo načíst. Zkuste prosím stránku obnovit.'
+    formMissing: 'Formulář se nepodařilo načíst. Zkuste prosím stránku obnovit.',
+    errEmailEmpty: 'Vyplňte prosím svůj e-mail.',
+    errEmailBad: 'Zadejte prosím e-mail ve správném tvaru, např. jmeno@domena.cz.',
+    errConsent: 'Pro zapojení do slosování je potřeba souhlas s pravidly soutěže.'
   };
 
   /* ===== OTÁZKY (finální znění z 16. 12. 2026; první možnost je správná, na webu se míchá) ===== */
@@ -146,6 +149,9 @@
     '.vvq #vv-kviz-form .w-form-label{margin:0;font-size:16px;line-height:1.45;color:#1a1b1f}',
     '.vvq #vv-kviz-form .w-form-label a{color:#1a1b1f;text-decoration:underline;text-underline-offset:3px;font-weight:600}',
     '.vvq #vv-kviz-form .w-form-label a:hover{color:#d1664f}',
+    '.vvq__err{margin:8px 0 0;font-size:15px;line-height:1.4;font-weight:600;color:#d1664f}',
+    '.vvq__err--chk{margin:-12px 0 20px}',
+    '.vvq #vv-kviz-form input[aria-invalid=true]{border-color:#d1664f}',
     '.vvq__invite{margin:32px 0 0;padding-top:24px;border-top:1px solid var(--line)}',
     '.vvq__invite h3{font-size:20px;font-weight:700;margin:0 0 8px}',
     '.vvq__invite p{font-size:17px;margin:0 0 4px}',
@@ -289,6 +295,52 @@
       });
     }
 
+    /* Vlastní validace formuláře: česky, v písmu a barvě webu (nativní bublina prohlížeče jde stylovat jen omezeně) */
+    var validationReady = false;
+    function setupValidation() {
+      if (validationReady || !formWrap) return;
+      var f = formWrap.querySelector('form');
+      var em = formWrap.querySelector('input[type="email"]');
+      var ck = formWrap.querySelector('input[type="checkbox"]');
+      if (!f || !em || !ck) return;
+      validationReady = true;
+      f.noValidate = true;
+      function clear(el) {
+        el.removeAttribute('aria-invalid');
+        var n = el.__vvErr;
+        if (n && n.parentNode) n.parentNode.removeChild(n);
+        el.__vvErr = null;
+      }
+      function fail(el, msg, after, extra) {
+        clear(el);
+        var n = document.createElement('div');
+        n.className = 'vvq__err' + (extra ? ' ' + extra : '');
+        n.setAttribute('role', 'alert');
+        n.textContent = msg;
+        after.parentNode.insertBefore(n, after.nextSibling);
+        el.__vvErr = n;
+        el.setAttribute('aria-invalid', 'true');
+      }
+      em.addEventListener('input', function () { clear(em); });
+      ck.addEventListener('change', function () { clear(ck); });
+      formWrap.addEventListener('submit', function (e) {
+        var bad = null, v = (em.value || '').replace(/^\s+|\s+$/g, '');
+        clear(em); clear(ck);
+        if (!v) { fail(em, TEXT.errEmailEmpty, em); bad = em; }
+        else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { fail(em, TEXT.errEmailBad, em); bad = em; }
+        if (!ck.checked) {
+          var lab = ck.closest ? (ck.closest('label') || ck.parentNode) : ck.parentNode;
+          fail(ck, TEXT.errConsent, lab, 'vvq__err--chk');
+          bad = bad || ck;
+        }
+        if (bad) {
+          e.preventDefault();
+          e.stopPropagation();
+          try { bad.focus(); } catch (x) { /* nic */ }
+        }
+      }, true);
+    }
+
     function result() {
       var total = QUESTIONS.length;
       var closed = isClosed();
@@ -318,6 +370,7 @@
           formWrap.style.display = 'block';
           setHidden(CONFIG.FIELD_SKORE, String(score));
           setHidden(CONFIG.FIELD_ZDROJ, params.get('nl') || '');
+          setupValidation();
           var f = formWrap.querySelector('form');
           if (f && !formTracked) {
             formTracked = true;
