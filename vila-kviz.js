@@ -96,6 +96,7 @@
     '.vvq,.vvq *{box-sizing:border-box}',
     '.vvq{--ink:#1a1b1f;--accent:#d1664f;--soft:#f5f7fa;--line:#cccccc;font-family:"Twkeverett web","TWK Everett",Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid #e2e2e2;max-width:640px;margin:24px auto;text-align:left;line-height:1.5}',
     '.vvq *{text-align:left}',
+    '.vvq p{color:var(--ink)}',
     '.vvq__in{padding:clamp(20px,5vw,40px)}',
     '.vvq__title{font-size:clamp(28px,6vw,40px);line-height:1.1;font-weight:700;letter-spacing:.02em;margin:0 0 16px;color:var(--ink)}',
     '.vvq__lead{font-size:18px;margin:0 0 28px}',
