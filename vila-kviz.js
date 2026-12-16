@@ -323,7 +323,7 @@
       }
       em.addEventListener('input', function () { clear(em); });
       ck.addEventListener('change', function () { clear(ck); });
-      formWrap.addEventListener('submit', function (e) {
+      function validate(e) {
         var bad = null, v = (em.value || '').replace(/^\s+|\s+$/g, '');
         clear(em); clear(ck);
         if (!v) { fail(em, TEXT.errEmailEmpty, em); bad = em; }
@@ -336,9 +336,16 @@
         if (bad) {
           e.preventDefault();
           e.stopPropagation();
+          if (e.stopImmediatePropagation) e.stopImmediatePropagation();
           try { bad.focus(); } catch (x) { /* nic */ }
         }
+      }
+      /* kontrola už při kliknutí na tlačítko (dřív než Webflow tlačítko zablokuje a čeká na ověření proti robotům) i při samotném odeslání */
+      formWrap.addEventListener('click', function (e) {
+        var t = e.target;
+        if (t && t.closest && t.closest('input[type="submit"], button[type="submit"], .w-button')) validate(e);
       }, true);
+      formWrap.addEventListener('submit', validate, true);
     }
 
     function result() {
