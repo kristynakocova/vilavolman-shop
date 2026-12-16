@@ -102,24 +102,26 @@
     '.vvq__q:focus{outline:none}',
     '.vvq__opts{list-style:none;margin:0;padding:0}',
     '.vvq__opts li{margin:0 0 10px;padding:0}',
-    '.vvq .vvq__opt{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;margin:0;padding:14px 16px;text-align:left;font:inherit;font-size:17px;line-height:1.35;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:0;cursor:pointer;transition:background .15s,border-color .15s}',
-    '.vvq .vvq__opt:hover{background:var(--soft);border-color:var(--accent)}',
-    '.vvq .vvq__opt:focus-visible,.vvq .vvq__btn:focus-visible,.vvq a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}',
+    '.vvq .vvq__opt{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;margin:0;padding:14px 16px;text-align:left;font:inherit;font-size:17px;font-weight:300;line-height:1.35;color:var(--ink);background:#fff;border:1px solid var(--ink);border-radius:0;cursor:pointer;transition:background .15s,border-color .15s}',
+    '.vvq .vvq__opt:hover{background:var(--soft);border-color:var(--ink)}',
+    '.vvq .vvq__opt:focus-visible,.vvq .vvq__btn:focus-visible,.vvq a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}',
     '.vvq__txt{flex:1}',
     '.vvq__ico{flex:none;width:26px;text-align:center;font-weight:700;font-size:20px;line-height:1}',
     '.vvq .vvq__opt.is-locked{cursor:default}',
     '.vvq .vvq__opt.is-locked:hover{background:#fff;border-color:var(--ink)}',
     '.vvq .vvq__opt.is-ok,.vvq .vvq__opt.is-ok:hover{background:#dde9da;border-color:#4d7a47;color:#1a1b1f}',
     '.vvq .vvq__opt.is-ok .vvq__ico{color:#2f5a2b}',
-    '.vvq .vvq__opt.is-no,.vvq .vvq__opt.is-no:hover{background:#ededed;border-color:#8a8a8a;color:#595959}',
+    '.vvq .vvq__opt.is-no,.vvq .vvq__opt.is-no:hover{background:#fbe9e5;border-color:#d1664f;color:#1a1b1f}',
+    '.vvq .vvq__opt.is-no .vvq__ico{color:#a8442f}',
     '.vvq .vvq__opt.is-no .vvq__txt{text-decoration:line-through}',
     '.vvq .vvq__opt.is-other,.vvq .vvq__opt.is-other:hover{background:#fff;border-color:#cccccc;color:#595959}',
     '.vvq__sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}',
-    '.vvq__fb{margin:22px 0 0;padding:18px 20px;background:var(--soft);border-left:4px solid var(--accent)}',
+    '.vvq__fb{margin:22px 0 0;padding:18px 20px;background:var(--soft);border-left:4px solid #4d7a47}',
+    '.vvq__fb.is-no{border-left-color:#d1664f}',
     '.vvq__verdict{font-size:18px;font-weight:700;margin:0 0 8px}',
     '.vvq__fb p{margin:0;font-size:17px}',
     '.vvq__act{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:12px}',
-    '.vvq .vvq__btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;font:inherit;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;text-align:center;color:#fff;background:var(--ink);border:2px solid var(--ink);border-radius:0;cursor:pointer;transition:background .15s,color .15s}',
+    '.vvq .vvq__btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;font:inherit;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;text-decoration:none;text-align:center;color:#fff;background:var(--ink);border:1px solid var(--ink);border-radius:0;cursor:pointer;transition:background .15s,color .15s}',
     '.vvq .vvq__btn:hover{background:#fff;color:var(--ink)}',
     '.vvq .vvq__btn--ghost{background:#fff;color:var(--ink)}',
     '.vvq .vvq__btn--ghost:hover{background:var(--ink);color:#fff}',
@@ -136,10 +138,11 @@
     '.vvq #vv-kviz-form .w-checkbox{display:flex;align-items:flex-start;gap:12px;margin:28px 0 24px;padding:0;min-height:44px}',
     '.vvq #vv-kviz-form .w-checkbox::before,.vvq #vv-kviz-form .w-checkbox::after{display:none;content:none}',
     '.vvq #vv-kviz-form .w-checkbox-input.w--redirected-checked{background-color:#1a1b1f;border-color:#1a1b1f}',
-    '.vvq #vv-kviz-form input[type=submit],.vvq #vv-kviz-form .w-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0;padding:14px 28px;font:inherit;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#fff;background:#1a1b1f;border:2px solid #1a1b1f;border-radius:0;cursor:pointer;-webkit-appearance:none;appearance:none}',
+    '.vvq #vv-kviz-form input[type=submit],.vvq #vv-kviz-form .w-button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:0;padding:14px 28px;font:inherit;font-size:14px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#fff;background:#1a1b1f;border:1px solid #1a1b1f;border-radius:0;cursor:pointer;-webkit-appearance:none;appearance:none}',
     '.vvq #vv-kviz-form input[type=submit]:hover,.vvq #vv-kviz-form .w-button:hover{background:#fff;color:#1a1b1f}',
-    '.vvq #vv-kviz-form input:focus-visible{outline:3px solid #d1664f;outline-offset:3px}',
-    '.vvq #vv-kviz-form .w-checkbox-input{flex:none;float:none;margin:3px 0 0;width:22px;height:22px;border-radius:0;border:2px solid #1a1b1f}',
+    '.vvq #vv-kviz-form input:focus-visible{outline:2px solid #1a1b1f;outline-offset:3px}',
+    '.vvq #vv-kviz-form .w-input,.vvq #vv-kviz-form input[type=email]{border:1px solid #cccccc;border-radius:0}',
+    '.vvq #vv-kviz-form .w-checkbox-input{flex:none;float:none;margin:3px 0 0;width:22px;height:22px;border-radius:0;border:1px solid #1a1b1f}',
     '.vvq #vv-kviz-form .w-form-label{margin:0;font-size:16px;line-height:1.45;color:#1a1b1f}',
     '.vvq #vv-kviz-form .w-form-label a{color:#1a1b1f;text-decoration:underline;text-underline-offset:3px;font-weight:600}',
     '.vvq #vv-kviz-form .w-form-label a:hover{color:#d1664f}',
@@ -147,12 +150,13 @@
     '.vvq__invite h3{font-size:20px;font-weight:700;margin:0 0 8px}',
     '.vvq__invite p{font-size:17px;margin:0 0 4px}',
     '.vvq__home{display:inline-block;margin:24px 0 0;font-size:16px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}',
-    '.vvq__warn{margin:16px 0 0;padding:14px 16px;border:2px solid var(--ink);font-size:16px}',
+    '.vvq__warn{margin:16px 0 0;padding:14px 16px;border:1px solid var(--ink);font-size:16px}',
     '@media (max-width:479px){.vvq{margin:12px 0}.vvq .vvq__btn{width:100%}}',
     '@media (prefers-reduced-motion:reduce){.vvq *{transition:none!important}}'
   ].join('');
 
   /* ===== POMOCNÉ ===== */
+  function cap(t) { t = String(t); return t.charAt(0).toUpperCase() + t.slice(1); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function shuffle(arr) {
     var a = arr.slice(), i, j, t;
@@ -247,7 +251,7 @@
         '<h2 class="vvq__q" id="vvq-q" tabindex="-1">' + esc(item.q) + '</h2>' +
         '<ul class="vvq__opts" aria-labelledby="vvq-q">' +
         opts.map(function (o, i) {
-          return '<li><button type="button" class="vvq__opt" data-i="' + i + '"><span class="vvq__ico" aria-hidden="true"></span><span class="vvq__txt">' + esc(o.t) + '</span></button></li>';
+          return '<li><button type="button" class="vvq__opt" data-i="' + i + '"><span class="vvq__ico" aria-hidden="true"></span><span class="vvq__txt">' + esc(cap(o.t)) + '</span></button></li>';
         }).join('') + '</ul>' +
         '<div class="vvq__live" aria-live="polite"></div>';
       show(html, '#vvq-q', scroll);
@@ -273,7 +277,7 @@
             if (sr.textContent) x.appendChild(sr);
           });
           var last = idx === QUESTIONS.length - 1;
-          live.innerHTML = '<div class="vvq__fb"><p class="vvq__verdict">' + (picked.ok ? '✓ ' + esc(TEXT.right) : '✗ ' + esc(TEXT.wrong)) + '</p><p>' + esc(item.why) + '</p></div>' +
+          live.innerHTML = '<div class="vvq__fb' + (picked.ok ? '' : ' is-no') + '"><p class="vvq__verdict">' + (picked.ok ? '✓ ' + esc(TEXT.right) : '✗ ' + esc(TEXT.wrong)) + '</p><p>' + esc(item.why) + '</p></div>' +
             '<div class="vvq__act"><button type="button" class="vvq__btn vvq__btn--full" id="vvq-next">' + esc(last ? TEXT.finish : TEXT.next) + '</button></div>';
           var fb = live.querySelector('.vvq__fb');
           try { fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { fb.scrollIntoView(); }
