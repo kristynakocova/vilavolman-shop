@@ -21,16 +21,16 @@
     FIELD_ZDROJ: 'Zdroj',                      // name skrytého pole se zdrojem (?nl=...)
     SCROLL_OFFSET: 80,                         // kolik px nechat nad kartou (výška hlavičky webu)
     HOME_URL: 'https://www.vilavolman.cz/',
-    /* DOČASNÉ – čekáme na dodání textů a odkazu: */
-    INVITE_TITLE: 'Nedělní čaje o páté ve vile',
-    INVITE_TEXT: 'Zveme vás na nové nedělní čaje o páté ve Volmanově vile.',
-    INVITE_BUTTON: 'Vstupenky v e-shopu',
-    INVITE_URL: 'https://shop.vilavolman.cz/'
+    INVITE_TITLE: 'Nedělní čaj u Volmanů',
+    INVITE_TEXT: 'Zážitková komentovaná prohlídka vily spojená s odpoledním čajem v obývacím pokoji. Servírujeme občerstvení podle dobových receptů a z klavírního křídla Petrof zní melodie 30. let.',
+    INVITE_LEAD: 'Nechcete čekat na slosování?',   // jen u hráčů s 8–12 správnými
+    INVITE_BUTTON: 'Koupit vstupenky',
+    INVITE_URL: 'https://shop.vilavolman.cz/kulturni-akce/'
   };
 
   var TEXT = {
     title: 'Vánoční kvíz',
-    intro: 'Prověřte, co víte o Volmanově vile a o Vánocích za první republiky. Dvanáct otázek na asi pět minut a po každé odpovědi se dozvíte něco navíc.',
+    intro: 'Jak dobře znáte Volmanovu vilu a Vánoce za první republiky? Prověřte to během 5 minut a vyhrajte vstupenky na Nedělní čaj u Volmanů.',
     start: 'Začít kvíz',
     question: 'Otázka',
     of: 'z',
@@ -40,7 +40,7 @@
     wrong: 'Tentokrát ne.',
     retry: 'Zkusit znovu',
     home: 'Zpět na hlavní stránku',
-    passed: 'Gratulujeme! Chcete se zapojit do slosování o jednu ze tří dvojic vstupenek na Nedělní čaj u Volmanů? Nechte nám svůj e-mail.',
+    passed: 'Gratulujeme! Chcete se zapojit do slosování o 3×\u00a02 vstupenky na Nedělní čaj u Volmanů? Nechte nám svůj e-mail.',
     failed: 'Do slosování chybí jen kousek. Zkusíte to znovu?',
     closed: 'Slosování už proběhlo, kvíz si ale můžete zahrát kdykoli znovu.',
     formMissing: 'Formulář se nepodařilo načíst. Zkuste prosím stránku obnovit.',
@@ -53,11 +53,11 @@
   /* QUESTIONS_START */
   var QUESTIONS = [
     { q: 'Volmanova vila patří k proudu, kterému se říká pocitový funkcionalismus. Čím se liší od toho přísného?',
-      a: ['kromě účelu hraje i s barvami, tvary a náladou', 'barvy pokojů vybírá architekt podle povahy obyvatel', 'navazuje na romantismus a jeho pohádkové zámky'],
+      a: ['kromě účelu si hraje i s barvami, tvary a materiály', 'barvy pokojů vybírá architekt podle povahy obyvatel', 'navazuje na romantismus a jeho pohádkové zámky'],
       why: 'Janů a Štursa původně hlásali „vědecký“ funkcionalismus: architektura měla být věda, ne umění. Ve Volmanově vile ale nakonec vytvořili hlavně umělecké dílo, se sochařsky tvarovanými prostory a odvážnými barvami.' },
-    { q: 'Koupelny v patře vily jsou obložené takzvaným sešívaným mramorem. Co to znamená?',
+    { q: 'Koupelny v soukromém patře vily jsou obložené takzvaným sešívaným mramorem. Co to znamená?',
       a: ['kresba kamene na sebe navazuje jako dýha na nábytku', 'mramor je slepený z drobných úlomků', 'každá deska je z jiného kamene'],
-      why: 'Kameníci vybírali desky z jednoho bloku tak, aby žilkování plynule pokračovalo do stran i nahoru. Podobně pečlivou práci s kamenem najdete u nás jen u Adolfa Loose nebo Miese van der Rohe.' },
+      why: 'Kameníci rozřezali kamenné bloky na desky a skládali je zrcadlově vedle sebe, aby kresba kamene plynule navazovala do stran i nahoru. Stejně se skládá dýha na nábytku. Takové řemeslo má v Čechách obdobu jen ve stavbách Adolfa Loose a Miese van der Rohe.' },
     { q: 'Čemu patřilo nejvyšší patro vily?',
       a: ['kulečníku a karetnímu salonku', 'domácí posilovně', 'zimní zahradě'],
       why: 'Josef Volman byl vášnivý karetní hráč a stejnou vášeň čekal od svých hostů.' },
@@ -73,9 +73,9 @@
     { q: 'Který z těchto přístrojů se za první republiky nemohl objevit pod vánočním stromečkem?',
       a: ['televizor', 'horské sluníčko', 'elektrický vysavač'],
       why: 'První československé televizory se prodávaly až v roce 1953 a stály pětinásobek průměrného platu. Horské sluníčko, domácí lampa s ultrafialovým světlem na opalování, i elektrický vysavač naopak patřily k oblíbeným nákladným dárkům. Stejně jako gramofon, který měla ve vile i slečna Luďa.' },
-    { q: 'Víme, že Luďa Volmanová šila u Hedviky Vlkové. Kam si jezdila zkoušet šaty?',
-      a: ['do Vodičkovy ulice v Praze', 'do Paříže', 'do Vídně'],
-      why: 'V archivu se dochoval šekový lístek, kterým Luďa poslala do salonu Hedviky Vlkové 900 korun. Do Paříže sice jezdila, ale sama Vlková: začínala jako kreslířka u Hany Podolské a jezdila s ní na tamní přehlídky. Kreslit se tam nesmělo, takže si modely musela zapamatovat a zakreslit je až večer. V roce 1938 si otevřela vlastní salon ve Vodičkově ulici, kam chodila nejzvučnější jména doby, herečky nevyjímaje.' },
+    { q: 'Víme, že Luďa Volmanová si nechávala sváteční šaty šít u Hedviky Vlkové. Kde se její salon nacházel?',
+      a: ['ve Vodičkově ulici v Praze', 'v Paříži', 've Vídni'],
+      why: 'V archivu se dochoval šekový lístek za bledě modré šaty ze salonu Hedviky Vlkové. Do Paříže ovšem jezdila sama Vlková: začínala jako kreslířka u Hany Podolské a jezdila s ní na tamní přehlídky. Kreslit se tam nesmělo, takže si modely musela zapamatovat a zakreslit je až večer. V roce 1938 si otevřela vlastní salon ve Vodičkově ulici, kam chodila nejzvučnější jména doby, herečky nevyjímaje.' },
     { q: 'Které československé auto vzbudilo ve 30. letech senzaci aerodynamickým tvarem?',
       a: ['Tatra 77', 'Aero 30', 'Škoda Popular'],
       why: 'Představili ji v březnu 1934 jako první sériově vyráběné auto s aerodynamickou karoserií. Na tvaru se podílel Paul Jaray, konstruktér vzducholodí Zeppelin.' },
@@ -155,6 +155,7 @@
     '.vvq__err--chk{margin:-12px 0 20px}',
     '.vvq #vv-kviz-form input[aria-invalid=true]{border-color:#d1664f}',
     '.vvq__invite{margin:32px 0 0;padding-top:24px;border-top:1px solid var(--line)}',
+    '.vvq__invite .vvq__lead2{font-size:15px;font-weight:600;margin:0 0 6px}',
     '.vvq__invite h3{font-size:20px;font-weight:700;margin:0 0 8px}',
     '.vvq__invite p{font-size:17px;margin:0 0 4px}',
     '.vvq__home{display:inline-block;margin:24px 0 0;font-size:16px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}',
@@ -362,7 +363,7 @@
         '<p class="vvq__res">' + esc(msg) + '</p>';
       if (pass) html += '<div class="vvq__slot" id="vvq-slot"></div>';
       else html += '<div class="vvq__act"><button type="button" class="vvq__btn vvq__btn--full" id="vvq-retry">' + esc(TEXT.retry) + '</button></div>';
-      html += '<div class="vvq__invite"><h3>' + esc(CONFIG.INVITE_TITLE) + '</h3><p>' + esc(CONFIG.INVITE_TEXT) + '</p>' +
+      html += '<div class="vvq__invite">' + (pass ? '<p class="vvq__lead2">' + esc(CONFIG.INVITE_LEAD) + '</p>' : '') + '<h3>' + esc(CONFIG.INVITE_TITLE) + '</h3><p>' + esc(CONFIG.INVITE_TEXT) + '</p>' +
         '<div class="vvq__act"><a class="vvq__btn vvq__btn--ghost vvq__btn--full" href="' + esc(CONFIG.INVITE_URL) + '">' + esc(CONFIG.INVITE_BUTTON) + '</a></div></div>' +
         '<a class="vvq__home" href="' + esc(CONFIG.HOME_URL) + '">' + esc(TEXT.home) + '</a>';
       show(html, '#vvq-score', true);
