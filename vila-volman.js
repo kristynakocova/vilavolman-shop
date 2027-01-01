@@ -224,10 +224,11 @@
       ['Dárkové poukazy', '/darkove-poukazy/'],
       ['Kontakty', 'https://www.vilavolman.cz/kontakt']
     ],
-    nakup: [
+    pravni: [
+      ['Obchodní podmínky', 'https://shop.vilavolman.cz/obchodni-podminky/'],
       ['Návštěvní řád', 'https://www.vilavolman.cz/volmanova-vila-navstevni-rad'],
       ['Zásady ochrany osobních údajů', 'https://www.vilavolman.cz/cookie'],
-      ['Podmínky čerpání dárkových poukazů', 'https://www.vilavolman.cz/podminky-cerpani-darkovych-poukazu']
+      ['Odstoupit od smlouvy', 'https://www.vilavolman.cz/odstoupit-od-smlouvy']
     ]
   };
   var IKONY = {
@@ -254,9 +255,10 @@
       '<div class="vv-foot__cols"><div><h3>Kontakt</h3>' +
       '<p><a href="mailto:info@vilavolman.cz">info@vilavolman.cz</a><br><a href="tel:+420737870927">+420 737 870 927</a></p>' +
       '<p>Vila Volman<br>Stankovského 1200/46, Čelákovice</p></div>' +
-      '<div><h3>Informace</h3><ul>' + PATICKA.nakup.map(function (m) {
-        return '<li><a href="' + m[1] + '">' + esc(m[0]) + '</a></li>';
-      }).join('') + '</ul></div></div></div>';
+      '</div>' +
+      '<nav class="vv-foot__legal" aria-label="Právní informace">' + PATICKA.pravni.map(function (m) {
+        return '<a href="' + m[1] + '">' + esc(m[0]) + '</a>';
+      }).join('<span aria-hidden="true">|</span>') + '</nav></div>';
     dole.parentNode.insertBefore(el('div', 'vv-foot', html), dole);
   }
 
