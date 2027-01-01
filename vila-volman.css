@@ -396,3 +396,10 @@ body, .overall-wrapper, #header, .content-wrapper, #footer, .footer.is-white { b
 @media (min-width: 1200px) {
   body:not(.in-index) :is(.slider-group-products, .products-alternative-block):not(.homepage-products-6) .swiper-wrapper { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
 }
+
+/* Právní řádek v košíku a pokladně (bez patičky) */
+.vv-legal-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;margin:48px auto 32px;padding:24px 16px 0;max-width:1100px;border-top:1px solid rgba(26,27,31,.15);font-size:14px;font-weight:300;line-height:1.7}
+.vv-legal-mini a{color:#1A1B1F!important;font-size:14px;font-weight:300;text-decoration:none;white-space:nowrap}
+.vv-legal-mini a:hover{text-decoration:underline}
+.vv-legal-mini span{color:rgba(26,27,31,.5);margin:0 10px}
+@media (max-width:767px){.vv-legal-mini{column-gap:20px}.vv-legal-mini span{display:none}}

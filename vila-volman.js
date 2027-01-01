@@ -262,6 +262,17 @@
     dole.parentNode.insertBefore(el('div', 'vv-foot', html), dole);
   }
 
-  function init() { varianty(); recenze(); texty(); zalozky(); gdpr(); mockup(); usp(); promo(); paticka(); }
+  /* Košík a pokladna (blank-mode) nemají patičku: vložíme jen právní řádek, aby odkaz na odstoupení byl všude. */
+  function pravniMini() {
+    if (document.querySelector('.vv-foot') || document.querySelector('.vv-legal-mini')) return;
+    if (!document.body.classList.contains('ordering-process')) return;
+    var host = document.querySelector('.overall-wrapper') || document.body;
+    host.appendChild(el('nav', 'vv-legal-mini', PATICKA.pravni.map(function (m) {
+      return '<a href="' + m[1] + '">' + esc(m[0]) + '</a>';
+    }).join('<span aria-hidden="true">|</span>')));
+    host.lastChild.setAttribute('aria-label', 'Právní informace');
+  }
+
+  function init() { varianty(); recenze(); texty(); zalozky(); gdpr(); mockup(); usp(); promo(); paticka(); pravniMini(); }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
 })();
